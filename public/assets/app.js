@@ -27,6 +27,7 @@ function renderDocument() {
   appendStylesheet('https://fonts.googleapis.com', { rel: 'preconnect' });
   appendStylesheet('https://fonts.gstatic.com', { rel: 'preconnect', crossOrigin: 'anonymous' });
   appendStylesheet('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+  appendStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
   appendStylesheet(`${ASSET_BASE_URL}/styles.css`);
 
   document.body.innerHTML = `
@@ -298,13 +299,13 @@ function isImageUrl(value) {
 function createLinkIcon(link) {
   const icon = document.createElement('span');
   const namedIcons = {
-    database: 'M4 6c0 1.66 3.58 3 8 3s8-1.34 8-3-3.58-3-8-3-8 1.34-8 3Zm0 0v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6',
-    documento: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h8',
-    formulário: 'M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M9 15l11-11 2 2-11 11-4 1Z',
-    planilha: 'M4 3h16v18H4ZM4 9h16M10 9v12M4 15h16',
-    sistema: 'M4 5h16v12H4ZM8 21h8M12 17v4',
-    fórum: 'M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z',
-    link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+    database: 'fa-solid fa-database',
+    documento: 'fa-solid fa-file-lines',
+    formulário: 'fa-solid fa-pen-to-square',
+    planilha: 'fa-solid fa-table-cells',
+    sistema: 'fa-solid fa-display',
+    fórum: 'fa-solid fa-comments',
+    link: 'fa-solid fa-link',
   };
   icon.className = 'link-icon';
 
@@ -319,9 +320,13 @@ function createLinkIcon(link) {
   }
 
   const iconName = String(link.icone || '').toLocaleLowerCase('pt-BR');
+  const fontAwesomeClasses = namedIcons[iconName] || normalizeFontAwesomeClasses(iconName);
 
-  if (namedIcons[iconName]) {
-    icon.append(createSvg(namedIcons[iconName]));
+  if (fontAwesomeClasses) {
+    const fontAwesomeIcon = document.createElement('i');
+    fontAwesomeIcon.className = fontAwesomeClasses;
+    fontAwesomeIcon.setAttribute('aria-hidden', 'true');
+    icon.append(fontAwesomeIcon);
     return icon;
   }
 
@@ -330,8 +335,28 @@ function createLinkIcon(link) {
     return icon;
   }
 
-  icon.append(createSvg('M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5'));
+  const defaultIcon = document.createElement('i');
+  defaultIcon.className = 'fa-solid fa-arrow-up-right-from-square';
+  defaultIcon.setAttribute('aria-hidden', 'true');
+  icon.append(defaultIcon);
   return icon;
+}
+
+function normalizeFontAwesomeClasses(value) {
+  const classes = value.split(/\s+/).filter((className) => /^fa[\w-]+$/.test(className));
+  const iconClass = classes.find((className) => className.startsWith('fa-') && ![
+    'fa-solid',
+    'fa-regular',
+    'fa-brands',
+    'fa-classic',
+  ].includes(className));
+
+  if (!iconClass) {
+    return '';
+  }
+
+  const hasStyle = classes.some((className) => ['fa-solid', 'fa-regular', 'fa-brands'].includes(className));
+  return hasStyle ? classes.join(' ') : `fa-solid ${classes.join(' ')}`;
 }
 
 function createLinkCard(link, searchText) {

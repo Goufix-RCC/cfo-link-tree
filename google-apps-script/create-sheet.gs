@@ -72,7 +72,7 @@ function criarEstruturaLinks() {
     'Nome exibido no botão ou cartão.',
     'Texto curto explicando a finalidade do link.',
     'Endereço completo, começando com https://.',
-    'Nome do ícone ou URL de uma imagem.',
+    'Classe Font Awesome, como fa-solid fa-link, emoji ou URL de uma imagem.',
     'Ordem de exibição dentro do cargo e da categoria.',
     'Somente linhas marcadas serão retornadas pela API.',
   ]]);

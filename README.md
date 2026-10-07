@@ -24,3 +24,7 @@ npm run deploy
 ```
 
 O HTML do fórum carrega o JavaScript publicado em `cfo-link-tree.goufix.dev`. Toda a estrutura da página, fontes e stylesheet são inseridos pelo próprio JavaScript.
+
+## Ícones
+
+A coluna `Ícone` aceita classes do Font Awesome Free, por exemplo `fa-solid fa-database`, `fa-regular fa-file` ou `fa-brands fa-google-drive`. Também são aceitos emoji, texto curto e URL de imagem.

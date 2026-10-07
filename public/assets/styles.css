@@ -456,6 +456,10 @@ main {
   stroke-width: 1.8;
 }
 
+.link-icon i {
+  font-size: 1.05rem;
+}
+
 .link-copy {
   display: grid;
   min-width: 0;
