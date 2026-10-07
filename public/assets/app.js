@@ -1,6 +1,143 @@
 const USER_INFO_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyIrVLRCfPDbMQoarbGn1PEryTTqoHH-O8jKr5sJrQNBlXx4U1K2oBm2dGsAglj_QiToQ/exec';
 const LINKS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzEUJ0_ICPM84MT3HUPJqP0u1acK86cc2ImVGokJ4DAVp5h4Q_CPfyvvAj2a6lnVhs/exec';
 const THEME_STORAGE_KEY = 'cfo-theme';
+const ASSET_BASE_URL = 'https://cfo-link-tree.goufix.dev/assets';
+
+function appendStylesheet(href, options = {}) {
+  const link = document.createElement('link');
+  link.rel = options.rel || 'stylesheet';
+  link.href = href;
+
+  if (options.crossOrigin) {
+    link.crossOrigin = options.crossOrigin;
+  }
+
+  document.head.append(link);
+}
+
+function renderDocument() {
+  document.documentElement.lang = 'pt-BR';
+  document.title = 'CFO | Links Úteis';
+
+  const themeColor = document.createElement('meta');
+  themeColor.name = 'theme-color';
+  themeColor.content = '#082f22';
+  document.head.append(themeColor);
+
+  appendStylesheet('https://fonts.googleapis.com', { rel: 'preconnect' });
+  appendStylesheet('https://fonts.gstatic.com', { rel: 'preconnect', crossOrigin: 'anonymous' });
+  appendStylesheet('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+  appendStylesheet(`${ASSET_BASE_URL}/styles.css`);
+
+  document.body.innerHTML = `
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/forum" aria-label="Voltar ao fórum do CFO">
+          <img
+            src="https://i.imgur.com/7Q1KoaM.png"
+            alt="Brasão do Centro de Formação de Oficiais"
+            referrerpolicy="no-referrer"
+          />
+          <span>
+            <strong>CFO</strong>
+            <small>Links úteis</small>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
+
+          <div class="mini-profile">
+            <span>
+              <strong id="profile-username">Carregando...</strong>
+              <small id="profile-role">IDENTIFICANDO</small>
+            </span>
+            <img
+              id="profile-avatar"
+              src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Visitante&direction=3&head_direction=3&gesture=sml&size=m&headonly=1"
+              alt="Avatar do usuário logado"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome" aria-labelledby="page-title">
+          <div class="welcome-avatar">
+            <img
+              id="identity-avatar"
+              src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Visitante&direction=2&head_direction=2&gesture=sml&size=l"
+              alt="Avatar Habbo do usuário"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="welcome-copy">
+            <p>Olá, <strong id="identity-username">visitante</strong></p>
+            <h1 id="page-title">Onde você quer ir?</h1>
+            <strong id="identity-role" hidden>CFO</strong>
+          </div>
+        </section>
+
+        <section class="directory" aria-label="Links disponíveis">
+          <label class="search-box" for="link-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <input id="link-search" type="search" placeholder="Encontrar um link..." autocomplete="off" disabled />
+          </label>
+
+          <div id="loading-state" class="message-card" role="status" aria-live="polite">
+            <span class="loader" aria-hidden="true"></span>
+            <div>
+              <strong>Buscando seus links...</strong>
+              <p>Isso leva só um instante.</p>
+            </div>
+          </div>
+
+          <div id="error-state" class="message-card error-message" role="alert" hidden>
+            <span class="message-symbol" aria-hidden="true">!</span>
+            <div>
+              <strong id="error-title">Não foi possível carregar</strong>
+              <p id="error-message">Tente novamente em alguns instantes.</p>
+              <button id="retry-button" type="button">Tentar novamente</button>
+            </div>
+          </div>
+
+          <div id="empty-state" class="message-card" hidden>
+            <span class="message-symbol" aria-hidden="true">0</span>
+            <div>
+              <strong>Nenhum link por aqui ainda</strong>
+              <p>Não há atalhos ativos para o seu cargo.</p>
+            </div>
+          </div>
+
+          <div id="groups-container" class="groups-container" aria-live="polite"></div>
+          <p id="no-results" class="no-results" hidden>Nenhum link encontrado.</p>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 DIREITOS RESERVADOS À SUBCOMPANHIA</span>
+        <span>DESENVOLVIDO POR <a href="https://wa.me/5541991524262" target="_blank" rel="noreferrer">GOUFIX</a></span>
+      </footer>
+    </div>
+  `;
+}
+
+renderDocument();
 
 const elements = {
   themeToggle: document.querySelector('#theme-toggle'),

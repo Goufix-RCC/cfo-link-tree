@@ -4,7 +4,7 @@ Central de links do Centro de Formação de Oficiais, com acesso organizado conf
 
 ## Estrutura
 
-- `forum/index.html`: HTML para publicação como página personalizada no fórum.
+- `forum/index.html`: carregador mínimo para publicação como página personalizada no fórum.
 - `public/assets/`: CSS e JavaScript publicados no Cloudflare Pages.
 - `google-apps-script/`: scripts de criação da planilha e da API de links.
 
@@ -23,4 +23,4 @@ Em ambiente local, a identificação automática do usuário depende de uma rota
 npm run deploy
 ```
 
-O HTML do fórum referencia os assets publicados em `cfo-link-tree.alifer.workers.dev`.
+O HTML do fórum carrega o JavaScript publicado em `cfo-link-tree.goufix.dev`. Toda a estrutura da página, fontes e stylesheet são inseridos pelo próprio JavaScript.

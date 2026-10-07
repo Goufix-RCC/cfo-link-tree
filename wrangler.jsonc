@@ -5,6 +5,12 @@
   "observability": {
     "enabled": true
   },
+  "routes": [
+    {
+      "pattern": "cfo-link-tree.goufix.dev",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "public"
   }
