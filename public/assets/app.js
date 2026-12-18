@@ -15,9 +15,15 @@ function appendStylesheet(href, options = {}) {
   document.head.append(link);
 }
 
+function preserveDocumentTitle(text) {
+  const titleElement = document.querySelector('title') || document.createElement('title');
+  titleElement.textContent = text;
+  document.head.append(titleElement);
+}
+
 function renderDocument() {
   document.documentElement.lang = 'pt-BR';
-  document.title = 'CFO | Links Úteis';
+  preserveDocumentTitle('CFO | Links Úteis');
 
   const themeColor = document.createElement('meta');
   themeColor.name = 'theme-color';
